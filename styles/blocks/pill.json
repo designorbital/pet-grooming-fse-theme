@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Pill",
+	"slug": "pill",
+	"blockTypes": [
+		"core/paragraph",
+		"core/post-terms",
+		"core/term-name"
+	],
+	"styles": {
+		"border": {
+			"radius": "var(--wp--preset--border-radius--pill)"
+		},
+		"color": {
+			"background": "var(--wp--preset--color--accent-soft)",
+			"text": "var(--wp--preset--color--accent)"
+		},
+		"css": "width: fit-content;",
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--contrast)"
+					}
+				},
+				"typography": {
+					"textDecoration": "none"
+				}
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "0.25em",
+				"bottom": "0.25em",
+				"left": "0.85em",
+				"right": "0.85em"
+			}
+		},
+		"typography": {
+			"fontSize": "var(--wp--preset--font-size--x-small)",
+			"fontStyle": "normal",
+			"fontWeight": "var(--wp--custom--font-weight--bold)"
+		}
+	}
+}

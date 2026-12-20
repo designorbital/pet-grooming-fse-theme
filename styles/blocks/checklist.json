@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Checklist",
+	"slug": "checklist",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"css": "&{list-style:none;padding-inline-start:0;} & li{display:flex;gap:var(--wp--preset--spacing--20);align-items:baseline;} & li::before{content:\"✓\" / \"\";color:var(--wp--preset--color--accent);font-weight:var(--wp--custom--font-weight--bold);flex:none;}"
+	}
+}

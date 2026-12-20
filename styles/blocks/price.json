@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Price",
+	"slug": "price",
+	"blockTypes": [
+		"core/paragraph",
+		"designorbital-starter-blocks/switch-price"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--heading)",
+			"fontSize": "var(--wp--preset--font-size--x-large)",
+			"fontStyle": "normal",
+			"fontWeight": "var(--wp--custom--font-weight--semibold)",
+			"letterSpacing": "var(--wp--custom--letter-spacing--tight)",
+			"lineHeight": "var(--wp--custom--line-height--tight)"
+		},
+		"css": "font-variant-numeric:lining-nums tabular-nums;"
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Statement",
+	"slug": "statement",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--heading)",
+			"fontStyle": "normal",
+			"fontWeight": "var(--wp--custom--font-weight--medium)",
+			"letterSpacing": "var(--wp--custom--letter-spacing--tight)",
+			"lineHeight": "var(--wp--custom--line-height--snug)"
+		}
+	}
+}

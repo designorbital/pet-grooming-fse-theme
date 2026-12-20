@@ -1,0 +1,625 @@
+/*
+Theme Name: Pet Grooming FSE Theme
+Theme URI: https://designorbital.com/wordpress-theme/free-pet-grooming-fse-pet-care-wordpress-theme/
+Author: DesignOrbital
+Author URI: https://designorbital.com/
+Description: Good Grooms, No Fuss. Pet Grooming FSE Theme is a warm, modern WordPress block theme for dog and cat groomers, grooming salons and mobile pet spas. Built with Full Site Editing (FSE), it lets you customize layouts, colors and typography with blocks in the Site Editor, and comes with ready sections for services, clear prices, reviews, locations and bookings, so you can build a trustworthy salon website without coding.
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: pet-grooming-fse-theme
+Tags: block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, grid-layout, one-column, right-sidebar, rtl-language-support, sticky-post, style-variations, template-editing, threaded-comments, translation-ready, two-columns, wide-blocks, blog
+*/
+
+/*
+ * IMPORTANT: This file is only served on the frontend when `SCRIPT_DEBUG` is enabled;
+ * in most instances, the `style.min.css` file will be served. It is not recommended that you
+ * use the Theme File Editor to modify this stylesheet. Instead, add the necessary style
+ * overrides via "Additional CSS" in the Site Editor.
+ */
+
+/* Crossfade page transition */
+
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+/* Font smoothing */
+body {
+	text-rendering: geometricprecision;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+
+	/*
+	 * Let long unbroken strings, such as URLs, break onto the next line
+	 * instead of pushing the page wider than the viewport when zoomed in.
+	 * https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+	 */
+	overflow-wrap: break-word;
+}
+
+/*
+ * Progressive enhancement to reduce widows and orphans
+ * https://github.com/WordPress/gutenberg/issues/55190
+ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+caption,
+figcaption,
+p {
+	text-wrap: pretty;
+}
+
+/*
+ * Link styles
+ * https://github.com/WordPress/gutenberg/issues/42319
+ * Dotted editorial underlines; !important also keeps the style from being reset
+ * by the text-decoration shorthand emitted in generated global styles.
+ * The span selector catches the editor's inline underline format.
+ */
+a,
+u,
+ins,
+span[style*="text-decoration"] {
+	text-decoration-thickness: 1px !important;
+	text-decoration-style: dotted !important;
+	text-underline-offset: 0.1em;
+}
+
+/* Focus ring in the text color, so it keeps contrast in every color variation. Buttons keep theme.json's. */
+:where(.wp-site-blocks *:focus-visible:not(.wp-element-button, .wp-block-button__link)) {
+	outline: 2px dotted currentcolor;
+	outline-offset: 2px;
+}
+
+/*
+ * Breathing room when jumping to in-page anchors (e.g. the comments CTA
+ * landing on #comments or #respond), so targets don't sit flush with the
+ * viewport edge.
+ */
+:target {
+	scroll-margin-block-start: var(--wp--preset--spacing--50);
+}
+
+/*
+ * The comments list starts flush with its heading, unlike the comment form,
+ * whose internal whitespace pads its landing — match their perceived offset.
+ */
+#comments {
+	scroll-margin-block-start: var(--wp--preset--spacing--70);
+}
+
+/*
+ * Change the position of the more block on the front, by making it a block level element.
+ * https://github.com/WordPress/gutenberg/issues/65934
+ */
+.more-link {
+	display: block;
+}
+
+/*
+ * Prevents unnecessary scrollbars while handling long lines of preformatted text.
+ * https://core.trac.wordpress.org/ticket/63875
+ */
+:where(pre) {
+	overflow-x: auto;
+}
+
+/*
+ * Make sure headers and footers have no margin, so the root block gap
+ * never adds spacing the parts don't control themselves.
+ * https://github.com/WordPress/gutenberg/issues/47637
+ */
+header.wp-block-template-part,
+footer.wp-block-template-part {
+	margin-block-start: 0;
+}
+
+/*
+ * Tables. All table styling lives here in one block (theme.json css strings
+ * cannot carry comments, and its table css remaps selectors onto the inner
+ * table) — edit or remove any rule below independently.
+ *
+ * Strokes: every table line — outer border, cell grid, and the rule under
+ * the header — draws in the Border color, matching the calendar.
+ */
+.wp-block-table table,
+.wp-block-table th,
+.wp-block-table td {
+	border-color: var(--wp--preset--color--line);
+}
+
+/*
+ * Header row: the Surface color as ground, a single hairline underneath
+ * (!important beats core's `thead { border-bottom: 3px solid }`, whose color
+ * would otherwise resolve to currentColor), and the theme's meta voice —
+ * small, bold — for the labels.
+ */
+.wp-block-table thead {
+	background-color: var(--wp--preset--color--surface);
+	border-bottom-width: 1px !important;
+	border-bottom-color: var(--wp--preset--color--line);
+}
+
+.wp-block-table thead th {
+	text-align: start;
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--small);
+	font-style: normal;
+	font-weight: 700;
+}
+
+/*
+ * Striped tables: tint rows and rule with the Surface color instead of core's
+ * fixed gray, so stripes stay legible under every color variation.
+ */
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--wp--preset--color--surface);
+}
+
+.wp-block-table.is-style-stripes {
+	border-bottom-color: var(--wp--preset--color--surface);
+}
+
+/*
+ * Lines tables (opening hours, "what we did" lists): no grid, only a hairline
+ * under each row, and the second column set to the end, so a two-column table
+ * reads as label and value. The style is registered in styles/blocks/table-lines.json.
+ */
+.wp-block-table.is-style-lines td,
+.wp-block-table.is-style-lines th {
+	border-width: 0 0 1px;
+	border-style: solid;
+	border-color: var(--wp--preset--color--line);
+	padding: 0.6em 0;
+}
+
+.wp-block-table.is-style-lines td + td,
+.wp-block-table.is-style-lines th + th {
+	text-align: end;
+	padding-inline-start: var(--wp--preset--spacing--30);
+}
+
+/*
+ * theme.json sets a table's font size on the table itself, so a font size
+ * picked on the block (its figure) would do nothing without this.
+ */
+.wp-block-table:is([class*="-font-size"], [style*="font-size"]) > table {
+	font-size: inherit;
+}
+
+/*
+ * Headings take the text color of a panel that sets white text (the Primary
+ * panels). theme.json gives every
+ * heading the Contrast color, which would stay dark on those panels.
+ */
+:where(.has-white-color) :where(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}
+
+/*
+ * Outline buttons on the Primary and Dark section styles take the section's
+ * text color. The section partials set this for core/button variations, but
+ * WordPress does not print nested variation styles, so it lives here.
+ */
+.is-style-section-primary .wp-block-button.is-style-outline > .wp-block-button__link,
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: inherit;
+	border-color: currentcolor;
+}
+
+.is-style-section-primary .wp-block-button.is-style-outline > .wp-block-button__link:hover,
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--base);
+	border-color: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+/*
+ * Dotted rule: Format Link sets its link off with a rule at the start of the
+ * line, left in LTR and right in RTL. The border controls only set physical
+ * sides, so the rule is a logical property here. The class is named like a
+ * block style so the markup can stay as it is if it becomes one; a registered
+ * style would add a translatable title, which waits until after the WordPress
+ * 7.2 string freeze.
+ * https://github.com/WordPress/ipsum/pull/260
+ */
+.wp-block-group.is-style-dotted-rule {
+	border-inline-start: 1px dotted currentcolor;
+}
+
+/*
+ * Author cards: core hides the Author Name block for post types that do not
+ * support authors, but the hand-written "Written by" byline would remain.
+ * Hide the card when the Author Name block renders nothing, so the avatar and
+ * the byline disappear together.
+ * https://github.com/WordPress/ipsum/issues/166
+ */
+.author-card:not(:has(.wp-block-post-author-name)) {
+	display: none;
+}
+
+/*
+ * Long unbroken author names still grow their flex row (avatar + meta).
+ * Comment content inherits body's break-word once the template wrapper is a
+ * plain group; only the author needs anywhere so min-content can shrink.
+ */
+.wp-block-comment-author-name {
+	overflow-wrap: anywhere;
+}
+
+/*
+ * Timeline: a grid of years on a line, each with a dot. The line runs across on
+ * wide screens, and down the side where the grid turns into one column (the
+ * same 782px as the Tablet size in the editor).
+ */
+.timeline > * {
+	position: relative;
+	padding-block-start: var(--wp--preset--spacing--30);
+	border-block-start: 2px solid var(--wp--preset--color--primary);
+}
+
+.timeline > *::before {
+	content: "";
+	position: absolute;
+	inset-block-start: -8px;
+	inset-inline-start: 0;
+	inline-size: 14px;
+	block-size: 14px;
+	border-radius: 50%;
+	background-color: var(--wp--preset--color--primary);
+}
+
+@media (max-width: 782px) {
+	.timeline > * {
+		padding-block-start: 0;
+		padding-inline-start: var(--wp--preset--spacing--40);
+		border-block-start: 0;
+		border-inline-start: 2px solid var(--wp--preset--color--primary);
+	}
+
+	.timeline > *::before {
+		inset-block-start: 0.5em;
+		inset-inline-start: -8px;
+	}
+}
+
+/*
+ * Sticky headers: a sticky root block inside a template part has no room to
+ * travel — the part's wrapper element is exactly as tall as its content — so
+ * the wrapper itself must carry the stickiness. Keyed on the class core emits
+ * for the position support, so any header design set to sticky just works.
+ */
+header.wp-block-template-part:has(> .is-position-sticky) {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 20; /* Above sticky blocks in the page, which core sets to 10. */
+}
+
+/*
+ * Sticky blocks in the page stop below a sticky header, not behind it. This
+ * replaces the block's own top offset. The theme header is about 120px tall.
+ */
+body:has(header.wp-block-template-part > .is-position-sticky) main .is-position-sticky {
+	inset-block-start: calc(8rem + var(--wp-admin--admin-bar--position-offset, 0px));
+}
+
+/*
+ * Keep a sticky header clear of the admin bar: it is fixed over the viewport,
+ * so logged-in users would see the header slide beneath it. Core publishes the
+ * bar's height (32px desktop / 46px small screens) as a custom property.
+ */
+.admin-bar header.wp-block-template-part:has(> .is-position-sticky) {
+	inset-block-start: var(--wp-admin--admin-bar--height, 32px);
+}
+
+/* Below 600px the admin bar scrolls away (core's breakpoint), so stick to the very top. */
+@media (max-width: 600px) {
+	.admin-bar header.wp-block-template-part:has(> .is-position-sticky) {
+		inset-block-start: 0;
+	}
+}
+
+/*
+ * Keep focused elements and anchor targets from scrolling under a sticky
+ * header. Scroll padding can't follow the header's real height, so this is a
+ * generous guess: the theme header is about 120px tall, and 10rem
+ * leaves room for a logo or a title that wraps. Too much padding
+ * only leaves a little more space above what you scroll to. It replaces core's
+ * admin bar scroll padding, so the bar's height is added back.
+ */
+html:has(header.wp-block-template-part > .is-position-sticky) {
+	scroll-padding-block-start: calc(var(--wp-admin--admin-bar--height, 0px) + 10rem);
+}
+
+/*
+ * While the navigation overlay is open, lift the sticky header above the
+ * admin bar and the pinned Search Bar, matching the non-sticky headers.
+ */
+header.wp-block-template-part:has(> .is-position-sticky):has(.wp-block-navigation__responsive-container.is-menu-open) {
+	z-index: 100000;
+}
+
+/*
+ * Navigation overlay: the menu takes the space it needs, and the bar with the
+ * Book and Call buttons stays at the bottom of the screen, over the menu when
+ * the menu is longer than the screen.
+ */
+.overlay-panel {
+	display: flex;
+	flex-direction: column;
+}
+
+.overlay-panel > .overlay-bar {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 1;
+	margin-block-start: auto;
+	margin-inline: calc(-1 * var(--wp--preset--spacing--40));
+}
+
+.overlay-bar .wp-block-button:first-child {
+	flex-grow: 1;
+}
+
+.overlay-bar .wp-block-button__link {
+	inline-size: 100%;
+	white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+	.overlay-bar > .wp-block-buttons {
+		inline-size: 100%;
+	}
+}
+
+/*
+ * Navigation overlay menu: full-width rows with lines between them. This is
+ * only styling, for all three of the block's sub-menu settings. WordPress opens
+ * and closes the sub-menus: "Always" lists them in the page, "Click" and
+ * "Hover" open them in a white box under the row. An open box lies over the bar
+ * with the buttons (z-index 2 and 1), so a long one can be read to its end.
+ *
+ * WordPress prints the block as a nav element, but as a div once the overlay has
+ * been saved in the Site Editor, so never select it by element. Its list carries
+ * the block's classes too, hence the first :not(). The second one leaves the
+ * menu to DesignOrbital Starter Blocks when a Menu Style is chosen there.
+ */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]),
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container,
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .wp-block-navigation-item {
+	inline-size: 100%;
+	align-items: stretch;
+}
+
+/* Without a menu, WordPress lists the pages in a list of their own. */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container > .wp-block-page-list {
+	display: contents;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container > .wp-block-page-list > .wp-block-navigation-item,
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container > .wp-block-navigation-item {
+	border-block-end: 1px solid var(--wp--preset--color--line);
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .wp-block-navigation-item .wp-block-navigation-item__content {
+	display: block;
+	flex-grow: 1;
+	padding-block: 0.6em;
+	text-align: start;
+}
+
+/* Sub-menus, in every setting. */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child > .wp-block-navigation__submenu-container {
+	box-sizing: border-box;
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--primary);
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .wp-block-navigation__submenu-container .wp-block-navigation-item .wp-block-navigation-item__content {
+	padding-block: 0.45em !important;
+	padding-inline: 0 !important;
+}
+
+/* "Always": the sub-menu is a plain list under its row. */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child.open-always {
+	display: block;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child.open-always > .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child.open-always > .wp-block-navigation__submenu-container {
+	inline-size: 100%;
+	padding-block-end: var(--wp--preset--spacing--30) !important;
+	padding-inline-start: 0 !important;
+}
+
+/* "Click" and "Hover": the arrow is at the end of the row, the box is under it. */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child:not(.open-always) {
+	flex-wrap: nowrap;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child:not(.open-always) > .wp-block-navigation__submenu-icon {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: flex-end;
+	inline-size: 2em;
+	block-size: auto;
+	margin: 0;
+	color: var(--wp--preset--color--primary);
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child:not(.open-always) > .wp-block-navigation__submenu-icon svg {
+	inline-size: 0.6em;
+	block-size: 0.6em;
+	margin: 0;
+}
+
+/* With "Click", the whole row is the button, so the arrow sits on top of it. */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child.open-on-click > .wp-block-navigation__submenu-icon {
+	margin-inline-start: -2em;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child:not(.open-always) > .wp-block-navigation__submenu-container {
+	inset-inline: 0;
+	min-inline-size: 100% !important;
+	padding: var(--wp--preset--spacing--20) var(--wp--preset--spacing--30) !important;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--medium);
+	background-color: var(--wp--preset--color--white);
+	box-shadow: var(--wp--preset--shadow--soft);
+}
+
+/*
+ * A sub-menu inside a sub-menu: an indented list with a line at its start. In
+ * "Click" and "Hover" it shows with its parent, so there is no box over a box.
+ */
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child .has-child {
+	display: block;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child .has-child > .wp-block-navigation__submenu-icon {
+	display: none;
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child .has-child > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+	position: static;
+	inline-size: auto;
+	block-size: auto;
+	min-inline-size: 0 !important;
+	margin-block: 0.25em 0.5em;
+	padding: 0 !important;
+	padding-inline-start: var(--wp--preset--spacing--30) !important;
+	overflow: visible;
+	visibility: inherit;
+	opacity: 1;
+	border: 0;
+	border-inline-start: 1px solid var(--wp--preset--color--line);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) .has-child .has-child > .wp-block-navigation__submenu-container::before {
+	content: none;
+}
+
+/*
+ * Two columns from the tablet size. Open sub-menus make rows of very different
+ * heights, so "Always" fills one column and then the next.
+ */
+@media (min-width: 782px) {
+	.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--wp--preset--spacing--60);
+	}
+
+	.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container:has(.open-always) {
+		display: block;
+		columns: 2;
+	}
+
+	.overlay-panel .wp-block-navigation:not(.wp-block-navigation__container):not([class*="dosb-nav-dropdown-"]) > .wp-block-navigation__container:has(.open-always) .wp-block-navigation-item {
+		break-inside: avoid;
+	}
+}
+
+/*
+ * Short pages: a sticky bottom bar can only pin within the page's own height,
+ * so the site wrapper must reach at least the viewport; main grows to push
+ * the footer and the pinned bar down on pages with little content.
+ */
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px));
+}
+
+.wp-site-blocks > main {
+	flex-grow: 1;
+}
+
+/*
+ * Arrival bar: the blank canvas keeps index and single visually close, so a
+ * thin accent bar sweeps the top of the viewport when a single post loads,
+ * then fades — a quiet confirmation that navigation happened. The sweep is a
+ * scaleX() transform rather than a width change so it runs on the compositor
+ * instead of relaying out and repainting every frame while the page loads.
+ * Transforms have no logical origin, so RTL flips the origin to follow the
+ * reading direction.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.single::before {
+		content: "";
+		position: fixed;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		block-size: 3px;
+		inline-size: 100%;
+		background-color: var(--wp--preset--color--primary);
+		z-index: 99;
+		pointer-events: none;
+		transform-origin: left;
+		animation: pet-grooming-fse-theme-arrival 0.9s ease-out forwards;
+	}
+
+	.rtl.single::before {
+		transform-origin: right;
+	}
+
+	.admin-bar.single::before {
+		inset-block-start: var(--wp-admin--admin-bar--height, 32px);
+	}
+
+	@keyframes pet-grooming-fse-theme-arrival {
+		0% {
+			transform: scaleX(0);
+			opacity: 1;
+		}
+
+		60% {
+			transform: scaleX(1);
+			opacity: 1;
+		}
+
+		100% {
+			transform: scaleX(1);
+			opacity: 0;
+		}
+	}
+}
+
+/*
+ * Post cards: the photo zooms in a little on hover.
+ */
+.wp-block-post-featured-image:has(> a) {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-post-featured-image > a img {
+		transition: transform 0.6s ease;
+	}
+
+	.wp-block-post-featured-image > a:hover img,
+	.wp-block-post-featured-image > a:focus-visible img {
+		transform: scale(1.05);
+	}
+}

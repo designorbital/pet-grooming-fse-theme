@@ -1,0 +1,135 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Jost",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"fontFace": [
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/jost/Jost-Variable.woff2"
+							]
+						},
+						{
+							"fontFamily": "Jost",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"src": [
+								"file:./assets/fonts/jost/Jost-VariableItalic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"Jost\", sans-serif",
+					"name": "Jost",
+					"slug": "primary"
+				},
+				{
+					"fontFamily": "\"Jost\", sans-serif",
+					"name": "Jost (Headings)",
+					"slug": "heading"
+				},
+				{
+					"fontFace": [
+						{
+							"fontFamily": "JetBrains Mono",
+							"fontStyle": "normal",
+							"fontWeight": "100 800",
+							"src": [
+								"file:./assets/fonts/jetbrains-mono/jetbrains-mono-var-normal.woff2"
+							]
+						},
+						{
+							"fontFamily": "JetBrains Mono",
+							"fontStyle": "italic",
+							"fontWeight": "100 800",
+							"src": [
+								"file:./assets/fonts/jetbrains-mono/jetbrains-mono-var-italic.woff2"
+							]
+						}
+					],
+					"fontFamily": "\"JetBrains Mono\", monospace",
+					"name": "JetBrains Mono",
+					"slug": "jetbrains-mono"
+				}
+			]
+		}
+	},
+	"styles": {
+		"blocks": {
+			"core/paragraph": {
+				"variations": {
+					"statement": {
+						"typography": {
+							"fontWeight": "500",
+							"letterSpacing": "-0.025em"
+						}
+					}
+				}
+			},
+			"core/query-title": {
+				"typography": {
+					"fontWeight": "500",
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"core/site-title": {
+				"typography": {
+					"fontWeight": "500",
+					"letterSpacing": "0"
+				}
+			},
+			"designorbital-starter-blocks/number-counter": {
+				"typography": {
+					"fontWeight": "500",
+					"letterSpacing": "-0.025em"
+				}
+			}
+		},
+		"elements": {
+			"h1": {
+				"typography": {
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"h2": {
+				"typography": {
+					"letterSpacing": "-0.025em"
+				}
+			},
+			"h3": {
+				"typography": {
+					"letterSpacing": "-0.02em"
+				}
+			},
+			"h4": {
+				"typography": {
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h5": {
+				"typography": {
+					"fontWeight": "700"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontWeight": "700"
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|heading",
+					"fontWeight": "500"
+				}
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|primary"
+		}
+	}
+}

@@ -1,0 +1,91 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Harbor",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"color": "#f3f3ef",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#2c3338",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#50595f",
+					"name": "Muted",
+					"slug": "muted"
+				},
+				{
+					"color": "#2b4a5e",
+					"name": "Primary",
+					"slug": "primary"
+				},
+				{
+					"color": "#223c4d",
+					"name": "Primary Dark",
+					"slug": "primary-dark"
+				},
+				{
+					"color": "#d8d0c2",
+					"name": "Secondary",
+					"slug": "secondary"
+				},
+				{
+					"color": "#d9e3e8",
+					"name": "Surface",
+					"slug": "surface"
+				},
+				{
+					"color": "#346458",
+					"name": "Accent",
+					"slug": "accent"
+				},
+				{
+					"color": "#dbe8e2",
+					"name": "Accent Soft",
+					"slug": "accent-soft"
+				},
+				{
+					"color": "#f3e7c8",
+					"name": "Highlight",
+					"slug": "highlight"
+				},
+				{
+					"color": "#2c33382e",
+					"name": "Border",
+					"slug": "line"
+				},
+				{
+					"color": "#ffffff",
+					"name": "White",
+					"slug": "white"
+				},
+				{
+					"color": "#2e7048",
+					"name": "Success",
+					"slug": "success"
+				},
+				{
+					"color": "#805300",
+					"name": "Warning",
+					"slug": "warning"
+				},
+				{
+					"color": "#b3261e",
+					"name": "Error",
+					"slug": "error"
+				},
+				{
+					"color": "#2b6290",
+					"name": "Info",
+					"slug": "info"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Arch",
+	"slug": "arch",
+	"blockTypes": [
+		"core/image",
+		"core/post-featured-image"
+	],
+	"styles": {
+		"border": {
+			"radius": {
+				"topLeft": "var(--wp--preset--border-radius--pill)",
+				"topRight": "var(--wp--preset--border-radius--pill)",
+				"bottomLeft": "var(--wp--preset--border-radius--medium)",
+				"bottomRight": "var(--wp--preset--border-radius--medium)"
+			}
+		},
+		"css": "& img{aspect-ratio:4/5;object-fit:cover;}"
+	}
+}
