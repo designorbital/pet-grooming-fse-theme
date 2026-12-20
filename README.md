@@ -2,6 +2,8 @@
 
 A free pet grooming block theme for dog and cat groomers, grooming salons and mobile pet spas.
 
+[![Pet Grooming FSE Theme home page](screenshot.png)](https://designorbital.com/wordpress-theme/free-pet-grooming-fse-pet-care-wordpress-theme/)
+
 **[Download Pet Grooming FSE Theme](https://github.com/designorbital/pet-grooming-fse-theme/releases/latest/download/pet-grooming-fse-theme.zip)** (always the latest version)
 
 Theme page: https://designorbital.com/wordpress-theme/free-pet-grooming-fse-pet-care-wordpress-theme/
